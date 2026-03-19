@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - E-commerce Admin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        header {
+            background: #007bff;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .menu {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .menu a {
+            padding: 0.5rem 1rem;
+            background: white;
+            color: #007bff;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 1px solid #007bff;
+        }
+        .menu a:hover {
+            background: #007bff;
+            color: white;
+        }
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .logout {
+            float: right;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>E-commerce Admin Dashboard</h1>
+        <div class="logout">
+            <a href="index.html">Logout</a>
+        </div>
+    </header>
+    <div class="menu">
+        <a href="product.html">Product Management</a>
+        <a href="order.html">Order Management</a>
+        <a href="user.html">User Management</a>
+        <a href="permission.html">Permission Management</a>
+    </div>
+    <div class="content">
+        <h2>Welcome, Admin!</h2>
+        <p>This is the main dashboard of the e-commerce administration system.</p>
+        <p>Select a module from the menu above to manage.</p>
+    </div>
+</body>
+</html>

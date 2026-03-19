@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permission Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        header {
+            background: #fd7e14;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .role-section, .permission-section {
+            margin-bottom: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .create-btn {
+            background-color: #fd7e14;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+        .access-test {
+            background-color: #e9ecef;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Permission Management</h1>
+        <div>
+            <a href="dashboard.html" style="color: white;">Back to Dashboard</a>
+        </div>
+    </header>
+    <div class="content">
+        <div class="role-section">
+            <h2>Role Management</h2>
+            <button class="create-btn" onclick="createRole()">Create New Role</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role Name</th>
+                        <th>Description</th>
+                        <th>User Count</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Administrator</td>
+                        <td>Full system access</td>
+                        <td>1</td>
+                        <td><button onclick="editRole('Administrator')">Edit</button></td>
+                    </tr>
+                    <tr>
+                        <td>Operator</td>
+                        <td>Limited access to product and order management</td>
+                        <td>3</td>
+                        <td><button onclick="editRole('Operator')">Edit</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="permission-section">
+            <h2>Permission Assignment</h2>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="permission" value="product_view"> Product View</label>
+                <label><input type="checkbox" name="permission" value="product_edit"> Product Edit</label>
+                <label><input type="checkbox" name="permission" value="order_view"> Order View</label>
+                <label><input type="checkbox" name="permission" value="order_edit"> Order Edit</label>
+                <label><input type="checkbox" name="permission" value="user_view"> User View</label>
+                <label><input type="checkbox" name="permission" value="user_edit"> User Edit</label>
+                <label><input type="checkbox" name="permission" value="report_view"> Report View</label>
+                <label><input type="checkbox" name="permission" value="system_config"> System Configuration</label>
+            </div>
+            <button onclick="savePermissions()" style="margin-top: 1rem;">Save Permissions</button>
+        </div>
+
+        <div class="access-test">
+            <h3>Access Test</h3>
+            <p>Select a role to test access permissions:</p>
+            <select id="testRole">
+                <option value="admin">Administrator</option>
+                <option value="operator">Operator</option>
+                <option value="viewer">Viewer</option>
+            </select>
+            <button onclick="testAccess()">Test Access</button>
+            <div id="testResult" style="margin-top: 1rem;"></div>
+        </div>
+    </div>
+    <script>
+        function createRole() {
+            const roleName = prompt('Enter new role name:');
+            if (roleName) {
+                alert('Role ' + roleName + ' created.');
+            }
+        }
+        function editRole(roleName) {
+            alert('Editing role: ' + roleName);
+        }
+        function savePermissions() {
+            const selected = [];
+            document.querySelectorAll('input[name="permission"]:checked').forEach(cb => {
+                selected.push(cb.value);
+            });
+            alert('Saved permissions: ' + selected.join(', '));
+        }
+        function testAccess() {
+            const role = document.getElementById('testRole').value;
+            const resultDiv = document.getElementById('testResult');
+
+            if (role === 'admin') {
+                resultDiv.innerHTML = '<span style="color: green;">Full access granted to all modules.</span>';
+            } else if (role === 'operator') {
+                resultDiv.innerHTML = '<span style="color: orange;">Limited access: Can view/edit products and orders.</span>';
+            } else {
+                resultDiv.innerHTML = '<span style="color: red;">View-only access: Can only view products and orders.</span>';
+            }
+        }
+    </script>
+</body>
+</html>

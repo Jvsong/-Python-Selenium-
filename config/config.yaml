@@ -1,0 +1,21 @@
+base_url: http://localhost:8000
+browser: chrome
+headless: false
+report:
+  include_screenshot: true
+  output_dir: ./reports
+  report_name: test_report
+  theme: standard
+test_data:
+  order_id: ORD001
+  product_name: 测试商品
+  user_email: test@example.com
+test_env: local
+timeout: 10
+users:
+  admin:
+    password: admin123
+    username: admin
+  normal_user:
+    password: user123
+    username: user1
